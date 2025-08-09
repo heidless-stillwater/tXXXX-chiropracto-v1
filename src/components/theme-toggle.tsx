@@ -49,20 +49,23 @@ export function ThemeToggle() {
     setIsMounted(true);
   }, []);
 
-  const [currentColor, mode] = React.useMemo(() => {
-    if (!theme) return ["", ""];
-    const parts = theme.split("-");
-    if (PRIMARY_COLORS.includes(parts[0])) {
-      return [parts[0], parts[1] || resolvedTheme];
+  const {currentColor, currentMode} = React.useMemo(() => {
+    const themeParts = (theme ?? "").split('-');
+    const color = PRIMARY_COLORS.includes(themeParts[0]) ? themeParts[0] : "default";
+    
+    let mode = themeParts.includes('dark') ? 'dark' : themeParts.includes('light') ? 'light' : resolvedTheme;
+    if (theme === 'system') {
+      mode = resolvedTheme;
     }
-    return ["", theme];
+    
+    return { currentColor: color, currentMode: mode };
   }, [theme, resolvedTheme]);
 
-  const isDarkMode = (mode || resolvedTheme) === "dark";
+  const isDarkMode = currentMode === "dark";
 
   const handleModeToggle = (checked: boolean) => {
     const newMode = checked ? 'dark' : 'light';
-    if (PRIMARY_COLORS.includes(currentColor)) {
+    if (currentColor !== 'default') {
       setTheme(`${currentColor}-${newMode}`);
     } else {
       setTheme(newMode);
@@ -73,7 +76,7 @@ export function ThemeToggle() {
     const newMode = isDarkMode ? 'dark' : 'light';
     setTheme(`${color}-${newMode}`);
   };
-
+  
   const handleDefaultTheme = () => {
     setTheme('system');
   }
