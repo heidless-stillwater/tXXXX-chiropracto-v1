@@ -59,13 +59,10 @@ export function ThemeToggle() {
 
   const handleModeToggle = (checked: boolean) => {
     const newMode = checked ? 'dark' : 'light';
-    // If a color is set (e.g., "red-light"), extract the color part.
-    // Otherwise, it might be "light", "dark", or "system".
     if (theme?.includes('-')) {
         const color = theme.split('-')[0];
         setTheme(`${color}-${newMode}`);
     } else {
-        // If no color is set, just toggle between "light" and "dark".
         setTheme(newMode);
     }
   }
