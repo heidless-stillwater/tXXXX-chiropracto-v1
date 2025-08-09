@@ -44,11 +44,12 @@ const colorClasses: Record<string, string> = {
 export function ThemeToggle() {
   const { setTheme, theme, resolvedTheme } = useTheme()
   const [isMounted, setIsMounted] = React.useState(false);
-  const isDarkMode = resolvedTheme === 'dark';
   
   React.useEffect(() => {
     setIsMounted(true);
   }, []);
+
+  const isDarkMode = resolvedTheme === 'dark';
 
   const handleColorChange = (color: string) => {
     const mode = isDarkMode ? 'dark' : 'light';
@@ -57,16 +58,20 @@ export function ThemeToggle() {
   };
 
   const handleModeToggle = (checked: boolean) => {
-    const currentTheme = theme || 'system';
-    const color = currentTheme.startsWith('system') ? 'blue' : currentTheme.split('-')[0];
     const newMode = checked ? 'dark' : 'light';
-    const finalTheme = `${color}-${newMode}`;
-    setTheme(finalTheme);
+    // If a color is set (e.g., "red-light"), extract the color part.
+    // Otherwise, it might be "light", "dark", or "system".
+    if (theme?.includes('-')) {
+        const color = theme.split('-')[0];
+        setTheme(`${color}-${newMode}`);
+    } else {
+        // If no color is set, just toggle between "light" and "dark".
+        setTheme(newMode);
+    }
   }
 
   const handleDefaultTheme = () => {
-    const newMode = isDarkMode ? 'dark' : 'light';
-    setTheme(newMode);
+    setTheme('system');
   }
 
   if (!isMounted) {
