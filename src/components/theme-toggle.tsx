@@ -7,14 +7,14 @@ import { Palette, Sun, Moon, Zap } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
-  DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuPortal,
+  DropdownMenuSeparator,
   DropdownMenuSub,
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
-  DropdownMenuPortal,
-  DropdownMenuSeparator,
+  DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Switch } from "@/components/ui/switch"
 import { Label } from "@/components/ui/label"
@@ -49,18 +49,9 @@ export function ThemeToggle() {
     setIsMounted(true);
   }, []);
 
-  if (!isMounted) {
-    return (
-        <Button variant="ghost" size="icon">
-          <Palette className="h-[1.2rem] w-[1.2rem] transition-all" />
-          <span className="sr-only">Toggle theme</span>
-        </Button>
-    );
-  }
+  const [currentColor, mode] = theme?.split("-") ?? ["", ""];
+  const isDarkMode = (mode || resolvedTheme) === "dark";
 
-  const isDarkMode = resolvedTheme === 'dark';
-  const [currentColor, currentMode] = theme?.split("-") ?? [];
-  
   const handleModeToggle = (checked: boolean) => {
     const newMode = checked ? 'dark' : 'light';
     if (PRIMARY_COLORS.includes(currentColor)) {
@@ -74,9 +65,18 @@ export function ThemeToggle() {
     const newMode = isDarkMode ? 'dark' : 'light';
     setTheme(`${color}-${newMode}`);
   };
-  
+
   const handleDefaultTheme = () => {
     setTheme('system');
+  }
+
+  if (!isMounted) {
+    return (
+        <Button variant="ghost" size="icon">
+          <Palette className="h-[1.2rem] w-[1.2rem] transition-all" />
+          <span className="sr-only">Toggle theme</span>
+        </Button>
+    );
   }
 
   return (
