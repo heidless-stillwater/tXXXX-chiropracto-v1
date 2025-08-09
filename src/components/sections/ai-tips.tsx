@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { useFormState, useFormStatus } from "react-dom";
+import { useEffect, useRef, useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { Lightbulb, Loader2, ListOrdered } from "lucide-react";
 
 import { getAITipsAction, type FormState } from "@/lib/actions";
@@ -29,7 +29,7 @@ function SubmitButton() {
 
 export function AiTips() {
   const initialState: FormState = { message: "" };
-  const [state, formAction] = useFormState(getAITipsAction, initialState);
+  const [state, formAction] = useActionState(getAITipsAction, initialState);
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
 
