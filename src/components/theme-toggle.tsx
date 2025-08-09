@@ -44,28 +44,28 @@ const colorClasses: Record<string, string> = {
 export function ThemeToggle() {
   const { setTheme, theme, resolvedTheme } = useTheme()
   const [isMounted, setIsMounted] = React.useState(false);
-  
+
   React.useEffect(() => {
     setIsMounted(true);
   }, []);
 
-  const isDarkMode = resolvedTheme === 'dark';
+  const handleModeToggle = (checked: boolean) => {
+    const currentTheme = theme === 'system' ? resolvedTheme : theme;
+    const currentParts = currentTheme?.split("-") ?? [];
+    const color = PRIMARY_COLORS.includes(currentParts[0]) ? currentParts[0] : null;
 
-  const handleColorChange = (color: string) => {
-    const mode = isDarkMode ? 'dark' : 'light';
-    const newTheme = `${color}-${mode}`;
-    setTheme(newTheme);
+    if (color) {
+      setTheme(`${color}-${checked ? 'dark' : 'light'}`);
+    } else {
+      setTheme(checked ? 'dark' : 'light');
+    }
   };
 
-  const handleModeToggle = (checked: boolean) => {
-    const newMode = checked ? 'dark' : 'light';
-    if (theme?.includes('-')) {
-        const color = theme.split('-')[0];
-        setTheme(`${color}-${newMode}`);
-    } else {
-        setTheme(newMode);
-    }
-  }
+  const handleColorChange = (color: string) => {
+    const currentTheme = theme === 'system' ? resolvedTheme : theme;
+    const mode = currentTheme?.includes('dark') ? 'dark' : 'light';
+    setTheme(`${color}-${mode}`);
+  };
 
   const handleDefaultTheme = () => {
     setTheme('system');
@@ -79,7 +79,9 @@ export function ThemeToggle() {
         </Button>
     );
   }
-  
+
+  const isDarkMode = resolvedTheme === 'dark';
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
