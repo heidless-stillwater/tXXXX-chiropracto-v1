@@ -9,7 +9,7 @@
 }
 
 @layer base {
-  :root {
+  :root, .light {
     --background: 210 17% 98%; /* #F9FAFB */
     --foreground: 227 65% 15%; /* Darker shade of primary for text */
 
@@ -71,6 +71,41 @@
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%;
   }
+
+  .red-light { --primary: 0 72% 51%; }
+  .red-dark { --primary: 0 72% 51%; }
+  .orange-light { --primary: 25 95% 53%; }
+  .orange-dark { --primary: 25 95% 53%; }
+  .amber-light { --primary: 45 93% 47%; }
+  .amber-dark { --primary: 45 93% 47%; }
+  .yellow-light { --primary: 54 96% 50%; }
+  .yellow-dark { --primary: 54 96% 50%; }
+  .lime-light { --primary: 84 81% 44%; }
+  .lime-dark { --primary: 84 81% 44%; }
+  .green-light { --primary: 142 76% 36%; }
+  .green-dark { --primary: 142 76% 36%; }
+  .emerald-light { --primary: 158 84% 36%; }
+  .emerald-dark { --primary: 158 84% 36%; }
+  .teal-light { --primary: 172 80% 36%; }
+  .teal-dark { --primary: 172 80% 36%; }
+  .cyan-light { --primary: 188 95% 42%; }
+  .cyan-dark { --primary: 188 95% 42%; }
+  .sky-light { --primary: 199 98% 48%; }
+  .sky-dark { --primary: 199 98% 48%; }
+  .blue-light { --primary: 221 83% 53%; }
+  .blue-dark { --primary: 221 83% 53%; }
+  .indigo-light { --primary: 243 91% 57%; }
+  .indigo-dark { --primary: 243 91% 57%; }
+  .violet-light { --primary: 262 88% 59%; }
+  .violet-dark { --primary: 262 88% 59%; }
+  .purple-light { --primary: 283 81% 52%; }
+  .purple-dark { --primary: 283 81% 52%; }
+  .fuchsia-light { --primary: 306 95% 53%; }
+  .fuchsia-dark { --primary: 306 95% 53%; }
+  .pink-light { --primary: 330 87% 55%; }
+  .pink-dark { --primary: 330 87% 55%; }
+  .rose-light { --primary: 347 87% 55%; }
+  .rose-dark { --primary: 347 87% 55%; }
 }
 
 @layer base {
