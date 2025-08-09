@@ -49,28 +49,6 @@ export function ThemeToggle() {
     setIsMounted(true);
   }, []);
 
-  const handleModeToggle = (checked: boolean) => {
-    const currentTheme = theme === 'system' ? resolvedTheme : theme;
-    const currentParts = currentTheme?.split("-") ?? [];
-    const color = PRIMARY_COLORS.includes(currentParts[0]) ? currentParts[0] : null;
-
-    if (color) {
-      setTheme(`${color}-${checked ? 'dark' : 'light'}`);
-    } else {
-      setTheme(checked ? 'dark' : 'light');
-    }
-  };
-
-  const handleColorChange = (color: string) => {
-    const currentTheme = theme === 'system' ? resolvedTheme : theme;
-    const mode = currentTheme?.includes('dark') ? 'dark' : 'light';
-    setTheme(`${color}-${mode}`);
-  };
-
-  const handleDefaultTheme = () => {
-    setTheme('system');
-  }
-
   if (!isMounted) {
     return (
         <Button variant="ghost" size="icon">
@@ -81,6 +59,26 @@ export function ThemeToggle() {
   }
 
   const isDarkMode = resolvedTheme === 'dark';
+  const currentParts = theme?.split('-') ?? [];
+  const currentColor = PRIMARY_COLORS.find(c => c === currentParts[0]);
+
+  const handleModeToggle = (checked: boolean) => {
+    const newMode = checked ? 'dark' : 'light';
+    if (currentColor) {
+      setTheme(`${currentColor}-${newMode}`);
+    } else {
+      setTheme(newMode);
+    }
+  };
+
+  const handleColorChange = (color: string) => {
+    const newMode = isDarkMode ? 'dark' : 'light';
+    setTheme(`${color}-${newMode}`);
+  };
+  
+  const handleDefaultTheme = () => {
+    setTheme('system');
+  }
 
   return (
     <DropdownMenu>
@@ -92,8 +90,9 @@ export function ThemeToggle() {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <div className="flex items-center p-2">
-            <Label htmlFor="dark-mode-switch" className="flex items-center gap-2">
+            <Label htmlFor="dark-mode-switch" className="flex items-center gap-2 cursor-pointer">
                 {isDarkMode ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
+                <span className="sr-only">Dark mode toggle</span>
             </Label>
             <Switch
                 id="dark-mode-switch"
@@ -111,7 +110,7 @@ export function ThemeToggle() {
             <DropdownMenuSubContent>
               {PRIMARY_COLORS.map(color => (
                 <DropdownMenuItem key={color} onClick={() => handleColorChange(color)}>
-                  <Zap className={cn("mr-2 h-4 w-4", colorClasses[color])} />
+                  <Zap className={cn("mr-2 h-4 w-4", colorClasses[color], currentColor === color ? 'opacity-100' : 'opacity-50')} />
                   <span>{color.charAt(0).toUpperCase() + color.slice(1)}</span>
                 </DropdownMenuItem>
               ))}
