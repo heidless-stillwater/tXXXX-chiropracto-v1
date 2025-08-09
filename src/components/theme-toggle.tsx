@@ -59,11 +59,11 @@ export function ThemeToggle() {
   }
 
   const isDarkMode = resolvedTheme === 'dark';
-  const currentColor = PRIMARY_COLORS.find(c => theme?.startsWith(c));
-
+  const [currentColor, currentMode] = theme?.split("-") ?? [];
+  
   const handleModeToggle = (checked: boolean) => {
     const newMode = checked ? 'dark' : 'light';
-    if (currentColor) {
+    if (PRIMARY_COLORS.includes(currentColor)) {
       setTheme(`${currentColor}-${newMode}`);
     } else {
       setTheme(newMode);
