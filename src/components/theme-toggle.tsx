@@ -45,26 +45,29 @@ export function ThemeToggle() {
   const { setTheme, theme } = useTheme()
   const [activeTheme, setActiveTheme] = React.useState(theme);
   const [isMounted, setIsMounted] = React.useState(false);
+  const [isDarkMode, setIsDarkMode] = React.useState(false);
 
   React.useEffect(() => {
     setIsMounted(true);
+    // Initial check for dark mode
+    if (typeof window !== 'undefined') {
+      setIsDarkMode(document.documentElement.classList.contains('dark'));
+    }
   }, []);
 
-  const handleThemeChange = (newTheme: string) => {
-    const color = newTheme.split('-')[0];
-    const mode = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+  const handleColorChange = (color: string) => {
+    const mode = isDarkMode ? 'dark' : 'light';
     const finalTheme = `${color}-${mode}`;
     setTheme(finalTheme);
-    setActiveTheme(finalTheme);
   };
 
   const handleModeToggle = (checked: boolean) => {
-    const currentTheme = activeTheme || 'blue-light';
+    const currentTheme = theme || 'blue-light';
     const color = currentTheme.split('-')[0];
     const newMode = checked ? 'dark' : 'light';
     const finalTheme = `${color}-${newMode}`;
     setTheme(finalTheme);
-    setActiveTheme(finalTheme);
+    setIsDarkMode(checked);
   }
 
   React.useEffect(() => {
@@ -73,7 +76,9 @@ export function ThemeToggle() {
       mutations.forEach((mutation) => {
         if (mutation.attributeName === 'class') {
           const newTheme = document.documentElement.className;
+          const newIsDarkMode = newTheme.includes('dark');
           setActiveTheme(newTheme);
+          setIsDarkMode(newIsDarkMode);
         }
       });
     });
@@ -90,8 +95,6 @@ export function ThemeToggle() {
     );
   }
   
-  const isDarkMode = document.documentElement.classList.contains('dark');
-
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -120,7 +123,7 @@ export function ThemeToggle() {
           <DropdownMenuPortal>
             <DropdownMenuSubContent>
               {PRIMARY_COLORS.map(color => (
-                <DropdownMenuItem key={color} onClick={() => handleThemeChange(color)}>
+                <DropdownMenuItem key={color} onClick={() => handleColorChange(color)}>
                   <Zap className={cn("mr-2 h-4 w-4", colorClasses[color])} />
                   <span>{color.charAt(0).toUpperCase() + color.slice(1)}</span>
                 </DropdownMenuItem>
@@ -128,7 +131,7 @@ export function ThemeToggle() {
             </DropdownMenuSubContent>
           </DropdownMenuPortal>
         </DropdownMenuSub>
-        <DropdownMenuItem onClick={() => setTheme("system")}>
+        <DropdownMenuItem onClick={() => setTheme(isDarkMode ? "dark" : "light")}>
           Default Theme
         </DropdownMenuItem>
       </DropdownMenuContent>
