@@ -10,6 +10,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Logo } from "@/components/logo";
+import { ThemeToggle } from "./theme-toggle";
 
 const navLinks: NavLink[] = [
   { label: "About", href: "#about" },
@@ -50,48 +51,51 @@ export function Header() {
         </Link>
 
         {isMobile ? (
-          <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon">
-                <Menu className="h-6 w-6" />
-                <span className="sr-only">Open menu</span>
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="right" className="w-[300px] sm:w-[400px]">
-              <div className="flex h-full flex-col p-6">
-                <Link href="/" className="mb-8 flex items-center gap-3" onClick={closeMobileMenu}>
-                    <Logo className="h-6 w-6 text-primary" />
-                    <span className="text-xl font-bold font-headline text-primary">
-                        ChiroLife Hub
-                    </span>
-                </Link>
-                <nav className="flex flex-col gap-4">
-                  {navLinks.map((link) => (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      className="text-lg font-medium text-foreground hover:text-primary"
-                      onClick={closeMobileMenu}
-                    >
-                      {link.label}
-                    </a>
-                  ))}
-                </nav>
-                <div className="mt-auto">
-                    <a
-                      href="tel:1234567890"
-                      className="mb-4 flex items-center justify-center gap-2 text-lg font-medium text-foreground"
-                    >
-                      <Phone className="h-5 w-5" />
-                      1234 567 890
-                    </a>
-                    <Button asChild size="lg" className="w-full text-lg">
-                      <a href="#contact" onClick={closeMobileMenu}>Start Here</a>
-                    </Button>
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon">
+                  <Menu className="h-6 w-6" />
+                  <span className="sr-only">Open menu</span>
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="w-[300px] sm:w-[400px]">
+                <div className="flex h-full flex-col p-6">
+                  <Link href="/" className="mb-8 flex items-center gap-3" onClick={closeMobileMenu}>
+                      <Logo className="h-6 w-6 text-primary" />
+                      <span className="text-xl font-bold font-headline text-primary">
+                          ChiroLife Hub
+                      </span>
+                  </Link>
+                  <nav className="flex flex-col gap-4">
+                    {navLinks.map((link) => (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        className="text-lg font-medium text-foreground hover:text-primary"
+                        onClick={closeMobileMenu}
+                      >
+                        {link.label}
+                      </a>
+                    ))}
+                  </nav>
+                  <div className="mt-auto">
+                      <a
+                        href="tel:1234567890"
+                        className="mb-4 flex items-center justify-center gap-2 text-lg font-medium text-foreground"
+                      >
+                        <Phone className="h-5 w-5" />
+                        1234 567 890
+                      </a>
+                      <Button asChild size="lg" className="w-full text-lg">
+                        <a href="#contact" onClick={closeMobileMenu}>Start Here</a>
+                      </Button>
+                  </div>
                 </div>
-              </div>
-            </SheetContent>
-          </Sheet>
+              </SheetContent>
+            </Sheet>
+          </div>
         ) : (
           <div className="flex items-center gap-8">
             <nav className="flex items-center gap-6">
@@ -116,6 +120,7 @@ export function Header() {
               <Button asChild className="text-lg">
                 <a href="#contact">Start Here</a>
               </Button>
+              <ThemeToggle />
             </div>
           </div>
         )}
