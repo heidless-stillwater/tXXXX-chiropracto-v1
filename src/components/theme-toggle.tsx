@@ -42,49 +42,32 @@ const colorClasses: Record<string, string> = {
 }
 
 export function ThemeToggle() {
-  const { setTheme, theme } = useTheme()
-  const [activeTheme, setActiveTheme] = React.useState(theme);
+  const { setTheme, theme, resolvedTheme } = useTheme()
   const [isMounted, setIsMounted] = React.useState(false);
-  const [isDarkMode, setIsDarkMode] = React.useState(false);
-
+  const isDarkMode = resolvedTheme === 'dark';
+  
   React.useEffect(() => {
     setIsMounted(true);
-    // Initial check for dark mode
-    if (typeof window !== 'undefined') {
-      setIsDarkMode(document.documentElement.classList.contains('dark'));
-    }
   }, []);
 
   const handleColorChange = (color: string) => {
     const mode = isDarkMode ? 'dark' : 'light';
-    const finalTheme = `${color}-${mode}`;
-    setTheme(finalTheme);
+    const newTheme = `${color}-${mode}`;
+    setTheme(newTheme);
   };
 
   const handleModeToggle = (checked: boolean) => {
-    const currentTheme = theme || 'blue-light';
-    const color = currentTheme.split('-')[0];
+    const currentTheme = theme || 'system';
+    const color = currentTheme.startsWith('system') ? 'blue' : currentTheme.split('-')[0];
     const newMode = checked ? 'dark' : 'light';
     const finalTheme = `${color}-${newMode}`;
     setTheme(finalTheme);
-    setIsDarkMode(checked);
   }
 
-  React.useEffect(() => {
-    if (!isMounted) return;
-    const observer = new MutationObserver((mutations) => {
-      mutations.forEach((mutation) => {
-        if (mutation.attributeName === 'class') {
-          const newTheme = document.documentElement.className;
-          const newIsDarkMode = newTheme.includes('dark');
-          setActiveTheme(newTheme);
-          setIsDarkMode(newIsDarkMode);
-        }
-      });
-    });
-    observer.observe(document.documentElement, { attributes: true });
-    return () => observer.disconnect();
-  }, [isMounted]);
+  const handleDefaultTheme = () => {
+    const newMode = isDarkMode ? 'dark' : 'light';
+    setTheme(newMode);
+  }
 
   if (!isMounted) {
     return (
@@ -131,7 +114,7 @@ export function ThemeToggle() {
             </DropdownMenuSubContent>
           </DropdownMenuPortal>
         </DropdownMenuSub>
-        <DropdownMenuItem onClick={() => setTheme(isDarkMode ? "dark" : "light")}>
+        <DropdownMenuItem onClick={handleDefaultTheme}>
           Default Theme
         </DropdownMenuItem>
       </DropdownMenuContent>
