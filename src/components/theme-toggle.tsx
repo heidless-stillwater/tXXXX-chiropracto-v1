@@ -49,7 +49,15 @@ export function ThemeToggle() {
     setIsMounted(true);
   }, []);
 
-  const [currentColor, mode] = theme?.split("-") ?? ["", ""];
+  const [currentColor, mode] = React.useMemo(() => {
+    if (!theme) return ["", ""];
+    const parts = theme.split("-");
+    if (PRIMARY_COLORS.includes(parts[0])) {
+      return [parts[0], parts[1] || resolvedTheme];
+    }
+    return ["", theme];
+  }, [theme, resolvedTheme]);
+
   const isDarkMode = (mode || resolvedTheme) === "dark";
 
   const handleModeToggle = (checked: boolean) => {
